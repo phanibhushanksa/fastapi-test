@@ -61,3 +61,31 @@ Returns the server's local timezone and UTC offset.
 GET /timezone
 → {"timezone": "America/New_York", "utc_offset": "-05:00"}
 ```
+
+---
+
+### `POST /analyze`
+
+Analyzes a block of text and returns statistics.
+
+**Request body (JSON):**
+
+```json
+{"text": "FastAPI is great. It is fast, modern, and easy to use!"}
+```
+
+**Response:**
+
+```json
+{
+  "char_count": 54,
+  "word_count": 11,
+  "sentence_count": 2,
+  "top_words": [
+    {"word": "is", "count": 2},
+    {"word": "fast", "count": 1},
+    ...
+  ],
+  "estimated_reading_seconds": 3
+}
+```
